@@ -6,14 +6,10 @@ class Solution:
         def find(node: int) -> int:
             
             if parent[node] != node:
-                # Path compression: make node point directly to root
                 parent[node] = find(parent[node])
             return parent[node]
       
-        # Initialize parent array where each person is their own parent initially
         parent = list(range(n))
-      
-        # Store results for each request
         result = []
       
         # Process each friend request
